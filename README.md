@@ -20,6 +20,8 @@ Everything is set on the tile itself, in the layout's inspector, without a build
   text, **Word when on** is the name above it, such as "Diesel"; the value stays as it is.
 - **Tint the tile**: the whole tile, edge to edge, takes the colour while the entity is on, as one of the screen's
   card colours. The icon and the words then take the ink, so they read on it. The accent takes blue.
+- **Tint when off too**: also fill the card with the off colour when Tint the tile is enabled. Off by default.
+  Unknown or unavailable states return to the card colour chosen in the editor; grey still means no tint.
 - **Text size**: Normal, Large or Extra large, for a large screen or one read from across the room. A long name or
   state still steps down a size to fit.
 - **Show the name** and **Show the state**: both off, and the tile shows only its icon.

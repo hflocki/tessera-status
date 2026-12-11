@@ -69,6 +69,8 @@
     "off_text_hint": "Z. B. \"Alle zu\". Leer: das Wort der Art.",
     "tint": "Kachel einfärben",
     "tint_hint": "Die ganze Kachel nimmt die Farbe an, solange die Entität an ist. Akzent wird zu Blau.",
+    "tint_off": "Auch bei AUS einfärben",
+    "tint_off_hint": "Färbt auch im Aus-Zustand die ganze Kachel ein. Kachel einfärben muss aktiv sein. Unbekannte Zustände bleiben neutral.",
     "show_name": "Namen zeigen",
     "show_name_hint": "Der Name der Kachel oder der Entität über dem Zustand.",
     "tap": "Per Tipp schalten",

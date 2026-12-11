@@ -69,6 +69,8 @@
     "off_text_hint": "Such as \"All closed\". Empty: the kind's word.",
     "tint": "Tint the tile",
     "tint_hint": "The whole tile takes the colour while the entity is on. Accent becomes blue.",
+    "tint_off": "Tint when off too",
+    "tint_off_hint": "Also fill the whole tile with the off colour. Requires Tint the tile. Unknown states stay neutral.",
     "show_name": "Show the name",
     "show_name_hint": "The tile's or the entity's name above the state.",
     "tap": "Switch on a tap",
