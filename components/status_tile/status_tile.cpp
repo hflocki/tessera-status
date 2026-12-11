@@ -271,7 +271,7 @@ static void inside(lv_obj_t *circle, lv_obj_t *label, int w, int h, int dy = 0) 
 
 // One entity: its icon in a circle of its state's colour, its name, and its state in words (or its value with unit).
 // Square or tall, the circle above and the words under it; wide, the circle at the left and the words beside it. The
-// whole card takes the colour while the entity is on, when the tile says so.
+// whole card takes the colour while the entity is on, and optionally while it is off, when the tile says so.
 class StatusTile : public tessera::Tile {
  public:
   explicit StatusTile(const tessera::Plugin *plugin) : plugin_(plugin) {}
@@ -288,6 +288,7 @@ class StatusTile : public tessera::Tile {
     snprintf(on_text_, sizeof on_text_, "%s", c.options["on_text"] | "");
     snprintf(off_text_, sizeof off_text_, "%s", c.options["off_text"] | "");
     tint_on_ = c.options["tint"] | true;
+    tint_off_ = c.options["tint_off"] | false;
     show_name_ = c.options["show_name"] | true;
     show_state_ = c.options["show_state"] | true;
     icon_choice_ = symbol_by_name(c.options["icon"] | "");
@@ -425,10 +426,10 @@ class StatusTile : public tessera::Tile {
     const bool colored = color != Color::GREY;
     // A value counts as on for the tint: it is there.
     const bool lit = word ? on : true;
-    // The whole card, edge to edge, in the state's colour while it is on, when the tile says so (0.26). The parts on it
+    // The whole card, edge to edge, in the state's colour while on or optionally off (0.26). The parts on it
     // then take the ink, which reads on every card colour, instead of the state's colour, which would vanish on its own
     // card.
-    const bool full = tint_on_ && lit && colored;
+    const bool full = tint_on_ && (lit || tint_off_) && colored;
     if (tint_on_) ui::set_card_color(full ? card_of(color) : tessera::CardColor::NONE);
 
     // The circle lightly in the state's colour and the icon fully; grey, a plain circle.
@@ -487,7 +488,7 @@ class StatusTile : public tessera::Tile {
   const tessera::Plugin *plugin_;
   int width_ = 0, height_ = 0, dia_ = 0;
   bool wide_ = false, tint_on_ = true, show_name_ = true, show_state_ = true, tap_ = false, have_state_ = false;
-  bool wrong_ = false;
+  bool wrong_ = false, tint_off_ = false;
   uint32_t icon_choice_ = 0, entity_icon_ = 0;
   Color on_color_ = Color::AUTO, off_color_ = Color::AUTO;
   Size size_ = Size::NORMAL;

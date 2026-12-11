@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+- New option "Tint when off too": fill the whole tile with the off colour as well as the on colour.
+  Off by default; existing tiles keep their behaviour. Unknown or unavailable states are not tinted.
+
 ## 1.2.3
 - "Tint the tile" fills the whole tile, edge to edge: the tint stopped at the card's padding and left an
   uncoloured band around it. It now takes one of the screen's card colours (red, orange, yellow, green, blue, purple;
