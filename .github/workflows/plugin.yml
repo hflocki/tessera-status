@@ -52,10 +52,12 @@ jobs:
     # Builds the screens' real firmware with the plugin for the runner and renders every tile, card and size.
     needs: check
     runs-on: ubuntu-latest
-    # Pinned: the bench does not run with newer Tessera releases yet (tools/bench.py: plugins.read_folder is gone).
-    # Remove these lines once tessera-plugins is fixed; needed too when the manifest's api goes above 0.32.
+    # Pinned: the bench (tools/bench.py) does not run with newer Tessera releases yet. The manifest rules stay the
+    # current ones, as in the check job. Remove this env and the step "Current manifest rules" once tessera-plugins is
+    # fixed; also needed when this plugin's api goes above 0.32, the plugin API of the pinned release.
     env:
       TESSERA_REF: screens-v0.4.124
+      TESSERA_MANIFEST: ${{ github.workspace }}/plugin_manifest.py
     steps:
       - uses: actions/checkout@v5
         with:
@@ -74,6 +76,10 @@ jobs:
           path: tessera-plugins/tools/.cache
           key: bench-${{ runner.os }}-${{ github.run_id }}
           restore-keys: bench-${{ runner.os }}-
+      - name: Current manifest rules
+        run: >-
+          curl -fsSL --retry 3 -o "$TESSERA_MANIFEST"
+          https://raw.githubusercontent.com/MaxGramser/homeassistant_espscreen/dev/screen_manager/app/plugin_manifest.py
       - name: Set up the bench
         run: python3 tessera-plugins/tools/preview.py --setup
       - name: Render (preview.py --strict)
