@@ -52,6 +52,10 @@ jobs:
     # Builds the screens' real firmware with the plugin for the runner and renders every tile, card and size.
     needs: check
     runs-on: ubuntu-latest
+    # Pinned: the bench does not run with newer Tessera releases yet (tools/bench.py: plugins.read_folder is gone).
+    # Remove these lines once tessera-plugins is fixed; needed too when the manifest's api goes above 0.32.
+    env:
+      TESSERA_REF: screens-v0.4.124
     steps:
       - uses: actions/checkout@v5
         with:
