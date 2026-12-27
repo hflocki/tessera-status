@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1
+- "Switch on a tap" shows the new state at once for a light, a switch, an input boolean or a fan, and goes back when
+  Home Assistant refuses or does not answer. A slow entity, such as a UniFi Wi-Fi switch, no longer looks as if the tap
+  was missed.
+- The tile calls the entity's own actions (such as `switch.turn_on`) instead of `homeassistant.toggle`, and the screen's
+  log says when a tap was not sent. Locks and sensors stay display only.
+- Needs plugin API 0.31: update Tessera first when your screen is older.
+
 ## 1.3.0
 - New option "Tint when off too": fill the whole tile with the off colour as well as the on colour.
   Off by default; existing tiles keep their behaviour. Unknown or unavailable states are not tinted.

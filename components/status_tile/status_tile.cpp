@@ -1,4 +1,5 @@
 #include "status_tile.h"
+#include "esphome/core/log.h"
 #include <algorithm>
 #include <cmath>
 #include <cctype>
@@ -13,6 +14,8 @@ namespace esphome::status_tile {
 using tessera::Font;
 using tessera::Tone;
 namespace ui = tessera::ui;
+
+static const char *const TAG = "status_tile";
 
 // ---- Readable colours ---------------------------------------------------------------------------------------------
 
@@ -378,7 +381,21 @@ class StatusTile : public tessera::Tile {
   void on_theme() override { paint_now(); }
 
   void on_tap() override {
-    if (tap_ && entity_[0]) tessera::action("homeassistant.toggle", entity_);
+    if (!tap_ || !entity_[0]) return;
+    auto is = [this](const char *domain) { return strncmp(entity_, domain, strlen(domain)) == 0; };
+    const bool cover = is("cover.");
+    // A lock or a sensor only shows its state: one tap must never unlock a door.
+    if (!cover && !is("switch.") && !is("light.") && !is("input_boolean.") && !is("fan.")) return;
+    if (!have_state_ || wrong_ || strcmp(state_text_, "unavailable") == 0) {
+      ESP_LOGW(TAG, "Not sent: %s is not available", entity_);
+      return;
+    }
+    // On and off is a wish: every tile of the entity shows it at once through on_state, and a refusal or no answer
+    // from Home Assistant puts the old state back. A cover takes its time, so it shows what Home Assistant reports.
+    const char *to = strcmp(state_text_, "on") == 0 ? "off" : "on";
+    const bool sent = cover ? tessera::action("cover.toggle", entity_)
+                            : tessera::wish(entity_, tessera::Wish::ON_OFF, to);
+    if (!sent) ESP_LOGW(TAG, "Not sent: %s %s", entity_, cover ? "toggle" : to);
   }
 
  private:

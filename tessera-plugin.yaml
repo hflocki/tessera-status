@@ -1,9 +1,10 @@
 # One Home Assistant entity on a tile, as a state: a window, a door, a light, motion, a lock, a leak. Its icon and
 # colour follow the state, both chosen on the tile. Every field is explained in docs/MANIFEST.md of tessera-plugins.
 id: status_tile
-version: 1.3.0
-# 0.9: Tone::GOOD, ui::set_fill and one-line labels; 0.26: the card's own colour (ui::set_card_color).
-api: "0.26"
+version: 1.3.1
+# 0.9: Tone::GOOD, ui::set_fill and one-line labels; 0.26: the card's own colour (ui::set_card_color);
+# 0.31: tessera::wish on a tile.
+api: "0.31"
 icon: toggle-switch
 maintainer: hflocki
 license: MIT
@@ -15,8 +16,9 @@ boards: any
 flash_kb: 14
 
 permissions:
-  # A tap may switch a light, a switch or a cover, when the tile's "Tap" says so.
-  home_assistant_actions: [homeassistant.toggle]
+  # A tap may switch a light, a switch, an input boolean, a fan or a cover, when the tile's "Tap" says so. Never a lock.
+  home_assistant_actions: [light.turn_on, light.turn_off, switch.turn_on, switch.turn_off, input_boolean.turn_on,
+                           input_boolean.turn_off, fan.turn_on, fan.turn_off, cover.toggle]
 
 tiles:
   - id: status

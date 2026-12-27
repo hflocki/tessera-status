@@ -25,7 +25,8 @@ Everything is set on the tile itself, in the layout's inspector, without a build
 - **Text size**: Normal, Large or Extra large, for a large screen or one read from across the room. A long name or
   state still steps down a size to fit.
 - **Show the name** and **Show the state**: both off, and the tile shows only its icon.
-- **Switch on a tap** for a light, a switch or a cover.
+- **Switch on a tap** for a light, a switch, an input boolean, a fan or a cover. All but the cover show the new state
+  at once, and go back when Home Assistant refuses. Locks and sensors are display only.
 
 A sensor with a number shows it with its unit, in the tile's **Colour when on** (grey on Auto).
 
